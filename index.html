@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PHANTOMS Jersey Back Print Studio</title>
+  <title>PHANTOMS Jersey Back Print Generator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Oswald:wght@700&display=swap" rel="stylesheet" />
@@ -20,13 +20,13 @@
     }
     .app {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1180px;
       display: grid;
-      grid-template-columns: 385px 1fr;
+      grid-template-columns: 370px 1fr;
       gap: 20px;
       align-items: start;
     }
-    @media (max-width: 920px) {
+    @media (max-width: 900px) {
       .app { grid-template-columns: 1fr; }
     }
     .panel {
@@ -50,17 +50,17 @@
       margin-bottom: 5px;
     }
     label span { color: #b898e6; font-weight: 500; }
-    input[type="text"], textarea, select {
+    input[type="text"], textarea {
       width: 100%;
-      padding: 10px 11px;
+      padding: 10px 12px;
       border-radius: 9px;
       border: 1px solid #513873;
       background: #120b1c;
       color: #fff;
-      font-size: 13.5px;
+      font-size: 14px;
       outline: none;
     }
-    input[type="text"]:focus, textarea:focus, select:focus { border-color: #9e63e6; }
+    input[type="text"]:focus, textarea:focus { border-color: #9e63e6; }
     input[type="range"] { width: 100%; accent-color: #9b59d0; cursor: pointer; }
     input[type="color"] {
       width: 100%;
@@ -72,7 +72,6 @@
       padding: 2px;
     }
     .row2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 10px; }
-    .row-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row-colors { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; }
     .check {
       display: flex;
@@ -87,7 +86,7 @@
     .check input { width: 15px; height: 15px; accent-color: #9b59d0; }
     .btn {
       width: 100%;
-      padding: 11px 12px;
+      padding: 11px 14px;
       border: none;
       border-radius: 10px;
       font-size: 13px;
@@ -98,23 +97,11 @@
     .btn:active { transform: scale(0.985); }
     .btn:hover { opacity: 0.92; }
     .btn-primary { background: linear-gradient(135deg, #7c2ec0, #5b1d94); color: #fff; }
-    .btn-pdf { background: linear-gradient(135deg, #b83254, #871d3a); color: #fff; }
-    .btn-tiff { background: #1d576e; color: #e9f9ff; border: 1px solid #2e7d9b; }
-    .btn-png { background: #3b2459; color: #f2e8ff; border: 1px solid #6b459c; }
+    .btn-svg { background: #3b2459; color: #f2e8ff; border: 1px solid #6b459c; }
     .btn-ghost { background: #261a36; color: #d6c8eb; border: 1px solid #473263; }
     .btn-batch { background: #1f5c49; color: #e8fff6; }
     .btn-sm { padding: 9px 10px; font-size: 12px; width: auto; }
     .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .tip-box {
-      background: #171022;
-      border: 1px solid #3f2b5c;
-      border-left: 3px solid #9e63e6;
-      border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 11.8px;
-      color: #cbbbe3;
-      line-height: 1.45;
-    }
     hr { border: none; border-top: 1px solid #35244d; margin: 2px 0; }
     .preview-card {
       background: #1e152c;
@@ -147,7 +134,6 @@
       border: 1px solid #493368;
       padding: 5px 12px;
       border-radius: 999px;
-      text-align: center;
     }
     .status {
       font-size: 12px;
@@ -182,7 +168,7 @@
     <div class="panel">
       <div>
         <h1>PHANTOMS Back Studio</h1>
-        <p class="sub">Universal print-ready formats (300 DPI JPG, PDF, TIFF, PNG &amp; clean SVG). Koi watermark nahi hai.</p>
+        <p class="sub">Pure vector blank back template built-in hai (no watermark). Sirf player ka Name aur 2-digit Number daalein.</p>
       </div>
 
       <div class="row2">
@@ -205,18 +191,8 @@
         Name par bhi double-line varsity outline lagayein
       </label>
 
-      <div>
-        <label for="resSelect">Print Resolution (300 DPI Header)</label>
-        <select id="resSelect">
-          <option value="2400x3200">Standard — 2400 × 3200 px (8 × 10.7 in @ 300 DPI)</option>
-          <option value="3000x4000" selected>High Print — 3000 × 4000 px (10 × 13.3 in @ 300 DPI)</option>
-          <option value="3600x4800">Ultra HD (M/L/XL) — 3600 × 4800 px (12 × 16 in @ 300 DPI)</option>
-          <option value="4500x6000">Full Sublimation (XL/XXL) — 4500 × 6000 px (15 × 20 in @ 300 DPI)</option>
-        </select>
-      </div>
-
       <details>
-        <summary>Fine-Tune Position, Size &amp; Colors</summary>
+        <summary>Fine-Tune Position, Size & Colors</summary>
         <div class="details-body">
           <div>
             <label>Name Size <span id="vNameSize">100%</span></label>
@@ -243,7 +219,7 @@
             <label>Digits Ke Beech Gap <span id="vDigitGap">20</span></label>
             <input type="range" id="digitGap" min="10" max="42" value="20" />
           </div>
-          <div class="row-eq">
+          <div class="row2">
             <div>
               <label>Inner Purple Line <span id="vGapW">3.2</span></label>
               <input type="range" id="gapW" min="1.2" max="5.0" step="0.2" value="3.2" />
@@ -268,38 +244,21 @@
         </div>
       </details>
 
-      <!-- Print-ready primary buttons -->
-      <button type="button" class="btn btn-primary" id="dlJpg">Download Print JPG (Baseline RGB • 300 DPI)</button>
-      <button type="button" class="btn btn-pdf" id="dlPdf">Download Print PDF (300 DPI • Recommended)</button>
-
+      <button type="button" class="btn btn-primary" id="dlPng">Download Print-Ready PNG (3000 × 4000 px)</button>
       <div class="btn-grid">
-        <button type="button" class="btn btn-tiff" id="dlTiff">Download TIFF (RGB)</button>
-        <button type="button" class="btn btn-png" id="dlPng">Download PNG (300 DPI)</button>
-      </div>
-      <div class="btn-grid">
-        <button type="button" class="btn btn-ghost" id="dlSvg">Clean Vector SVG</button>
+        <button type="button" class="btn btn-svg" id="dlSvg">Download Vector SVG</button>
         <button type="button" class="btn btn-ghost" id="dlTextOnly">Text-Only PNG</button>
-      </div>
-
-      <div class="tip-box">
-        <strong>Print Shop Tip:</strong> Jyadatar printing software (CorelDRAW, Photoshop, RIP) mein <strong>PDF</strong> ya <strong>JPG</strong> (300 DPI) seedha khul jaata hai. Agar TIFF maange toh <strong>Download TIFF</strong> bhejein. File WhatsApp par <strong>Document</strong> banakar bhejein taaki quality na girre.
       </div>
 
       <hr />
 
       <div>
         <label for="batchInput">Team Batch Export (Har line: NAME, NUMBER)</label>
-        <textarea id="batchInput" rows="3" placeholder="VINAYAK, 01&#10;MITANSHI, 04&#10;RAJEEV, 07"></textarea>
+        <textarea id="batchInput" rows="4" placeholder="VINAYAK, 01&#10;MITANSHI, 04&#10;RAJEEV, 07&#10;HARSHVARDHAN, 12"></textarea>
       </div>
-      <div class="row2">
-        <select id="batchFormat">
-          <option value="jpg" selected>Batch Format: JPG (300 DPI)</option>
-          <option value="pdf">Batch Format: PDF (300 DPI)</option>
-          <option value="tiff">Batch Format: TIFF (RGB 300 DPI)</option>
-          <option value="png">Batch Format: PNG (300 DPI)</option>
-          <option value="svg">Batch Format: Clean SVG</option>
-        </select>
-        <button type="button" class="btn btn-batch" id="dlBatch">Download All</button>
+      <div class="btn-grid">
+        <button type="button" class="btn btn-batch" id="dlBatchPng">Batch Download PNGs</button>
+        <button type="button" class="btn btn-svg" id="dlBatchSvg">Batch Download SVGs</button>
       </div>
 
       <div class="status" id="status"></div>
@@ -308,26 +267,43 @@
     <!-- Live Preview -->
     <div class="preview-card">
       <div class="svg-box">
-        <svg id="jerseySvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 2400" width="12in" height="16in">
+        <svg id="jerseySvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 2400" width="1800" height="2400">
           <defs>
+            <!-- Exact center teardrop/arch silhouette -->
             <clipPath id="centerPanelClip">
               <path id="centerPanelPath" d="M 880,32 L 920,32 C 1140,175 1525,520 1592,810 C 1618,920 1595,1160 1515,1460 C 1450,1700 1380,2020 1342,2380 L 458,2380 C 420,2020 350,1700 285,1460 C 205,1160 182,920 208,810 C 275,520 660,175 880,32 Z" />
             </clipPath>
+
+            <!-- Left half clip for exact mathematical mirroring -->
             <clipPath id="leftHalfClip">
               <rect x="0" y="0" width="900" height="2400" />
             </clipPath>
+
+            <!-- Left lower side wedge silhouette -->
             <clipPath id="leftWedgeClip">
               <path id="leftWedgePath" d="M 20,1360 C 185,1560 350,1920 444,2380 L 20,2380 Z" />
             </clipPath>
+
+            <!-- Smooth fade for side wedge Greek key pattern -->
+            <linearGradient id="wedgeFadeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="1360" x2="0" y2="2100">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="62%" stop-color="#ffffff" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+            <mask id="wedgeFadeMask">
+              <rect x="0" y="1300" width="900" height="1100" fill="url(#wedgeFadeGrad)" />
+            </mask>
           </defs>
 
           <!-- Pure solid white background -->
           <rect x="0" y="0" width="1800" height="2400" fill="#FFFFFF" />
 
-          <!-- Base solid royal grape-plum purple panels -->
+          <!-- Base solid royal grape-plum purple panels (no outer lavender borders) -->
           <g id="basePanels">
             <path class="fill-base" fill="#4D1966" d="M 880,32 L 920,32 C 1140,175 1525,520 1592,810 C 1618,920 1595,1160 1515,1460 C 1450,1700 1380,2020 1342,2380 L 458,2380 C 420,2020 350,1700 285,1460 C 205,1160 182,920 208,810 C 275,520 660,175 880,32 Z" />
+            <!-- Left side wedge -->
             <path class="fill-base" fill="#4D1966" d="M 20,1360 C 185,1560 350,1920 444,2380 L 20,2380 Z" />
+            <!-- Right side wedge (exact mirror) -->
             <path class="fill-base" fill="#4D1966" d="M 1780,1360 C 1615,1560 1450,1920 1356,2380 L 1780,2380 Z" />
           </g>
 
@@ -335,12 +311,13 @@
           <g clip-path="url(#centerPanelClip)">
             <g id="centerPatternLeft" clip-path="url(#leftHalfClip)"></g>
             <g id="centerPatternRight" transform="translate(1800,0) scale(-1,1)"></g>
+            <!-- Single center vertical line & tiny tip diamonds -->
             <g id="centerSeamMotifs"></g>
           </g>
 
-          <!-- Symmetrical curved Greek key pattern inside side wedges (NO masks/gradients) -->
+          <!-- Symmetrical curved Greek key pattern inside left & right side wedges -->
           <g clip-path="url(#leftWedgeClip)">
-            <g id="wedgePatternLeft"></g>
+            <g id="wedgePatternLeft" mask="url(#wedgeFadeMask)"></g>
           </g>
           <g transform="translate(1800,0) scale(-1,1)" clip-path="url(#leftWedgeClip)">
             <g id="wedgePatternRight"></g>
@@ -378,17 +355,16 @@
           </g>
         </svg>
       </div>
-      <div class="badge" id="previewBadge">Print Output: 3000 × 4000 px • 300 DPI • JPG / PDF / TIFF / PNG / SVG • Zero Watermark</div>
+      <div class="badge">Print Export: 3000 × 4000 px PNG (Ultra-Sharp) • Pure Vector SVG • Clean Corner (No Watermark)</div>
     </div>
   </div>
 
   <script>
     const SVG_NS = 'http://www.w3.org/2000/svg';
     const W = 1800, H = 2400;
-    const DPI = 300;
-    const SLOPE = 0.85;
-    const HYP = Math.hypot(1, SLOPE); // 1.31244...
+    const SLOPE = 0.85; // ~40.4 deg chevron angle matching reference
 
+    // Exact octagonal varsity block digits (100 x 160 normalized grid)
     const DIGITS = {
       '0': [
         [[12,0],[88,0],[100,12],[100,148],[88,160],[12,160],[0,148],[0,12]],
@@ -398,4 +374,637 @@
         [[35,0],[65,0],[65,134],[88,134],[88,160],[12,160],[12,134],[35,134],[35,36],[14,36],[14,16]]
       ],
       '2': [
-        [[12,0],[88,0],[100,12],[100,80],[88,92],[28,92],
+        [[12,0],[88,0],[100,12],[100,80],[88,92],[28,92],[24,96],[24,136],[100,136],[100,160],[0,160],[0,80],[12,68],[72,68],[76,64],[76,28],[72,24],[28,24],[24,28],[24,44],[0,44],[0,12]]
+      ],
+      '3': [
+        [[12,0],[88,0],[100,12],[100,66],[88,78],[100,90],[100,148],[88,160],[12,160],[0,148],[0,116],[24,116],[24,132],[28,136],[72,136],[76,132],[76,94],[72,90],[36,90],[36,66],[72,66],[76,62],[76,28],[72,24],[28,24],[24,28],[24,44],[0,44],[0,12]]
+      ],
+      '4': [
+        [[52,0],[88,0],[88,94],[100,94],[100,118],[88,118],[88,160],[64,160],[64,118],[0,118],[0,90]],
+        [[64,94],[64,26],[28,94]]
+      ],
+      '5': [
+        [[0,0],[98,0],[98,24],[24,24],[24,62],[88,62],[100,74],[100,148],[88,160],[12,160],[0,148],[0,114],[24,114],[24,132],[28,136],[72,136],[76,132],[76,90],[72,86],[12,86],[0,74]]
+      ],
+      '6': [
+        [[12,0],[88,0],[100,12],[100,42],[76,42],[76,28],[72,24],[28,24],[24,28],[24,64],[88,64],[100,76],[100,148],[88,160],[12,160],[0,148],[0,12]],
+        [[24,92],[28,88],[72,88],[76,92],[76,132],[72,136],[28,136],[24,132]]
+      ],
+      '7': [
+        [[0,0],[100,0],[100,26],[48,160],[22,160],[74,24],[24,24],[24,42],[0,42]]
+      ],
+      '8': [
+        [[12,0],[88,0],[100,12],[100,66],[88,78],[100,90],[100,148],[88,160],[12,160],[0,148],[0,90],[12,78],[0,66],[0,12]],
+        [[28,24],[72,24],[76,28],[76,62],[72,66],[28,66],[24,62],[24,28]],
+        [[28,90],[72,90],[76,94],[76,132],[72,136],[28,136],[24,132],[24,94]]
+      ],
+      '9': [
+        [[88,160],[12,160],[0,148],[0,118],[24,118],[24,132],[28,136],[72,136],[76,132],[76,96],[12,96],[0,84],[0,12],[12,0],[88,0],[100,12],[100,148]],
+        [[28,24],[72,24],[76,28],[76,68],[72,72],[28,72],[24,68],[24,28]]
+      ]
+    };
+
+    // Continuous authentic single-stroke Greek key tile (period 6, height 4)
+    const GREEK_TILE = [[0,0],[0,4],[4,4],[4,2],[2,2],[2,0],[6,0]];
+
+    const $ = id => document.getElementById(id);
+
+    function el(tag, attrs = {}) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+      return node;
+    }
+
+    function fmt(n) { return n.toFixed(1); }
+
+    function buildGreekKeyPath(x1, y1, x2, y2, bandH, tileLen, flipNormal = false) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      const ux = dx / len, uy = dy / len;
+      const nSign = flipNormal ? -1 : 1;
+      const nx = -uy * nSign, ny = ux * nSign;
+      const count = Math.ceil(len / tileLen);
+      let d = '';
+      for (let i = 0; i < count; i++) {
+        const s0 = i * tileLen;
+        for (let j = 0; j < GREEK_TILE.length; j++) {
+          if (i > 0 && j === 0) continue; // join cleanly at tile seam
+          const [u, v] = GREEK_TILE[j];
+          const s = s0 + (u / 6) * tileLen;
+          const t = (v / 4) * bandH;
+          const px = x1 + ux * s + nx * t;
+          const py = y1 + uy * s + ny * t;
+          d += (d === '' ? 'M ' : ' L ') + fmt(px) + ',' + fmt(py);
+        }
+      }
+      return d;
+    }
+
+    function drawDiamondStack(parent, cx, cy, radii, color, strokeW = 2.6, rotateDeg = 0) {
+      const g = rotateDeg ? el('g', { transform: `rotate(${rotateDeg} ${cx} ${cy})` }) : parent;
+      for (const r of radii) {
+        g.appendChild(el('polygon', {
+          points: `${fmt(cx)},${fmt(cy - r)} ${fmt(cx + r)},${fmt(cy)} ${fmt(cx)},${fmt(cy + r)} ${fmt(cx - r)},${fmt(cy)}`,
+          fill: 'none',
+          stroke: color,
+          'stroke-width': strokeW,
+          'stroke-linejoin': 'miter'
+        }));
+      }
+      if (rotateDeg) parent.appendChild(g);
+    }
+
+    // Cubic Bezier helpers for curved side wedge Greek key
+    const WEDGE_P0 = [20, 1360], WEDGE_P1 = [185, 1560], WEDGE_P2 = [350, 1920], WEDGE_P3 = [444, 2380];
+
+    function bezierPt(t) {
+      const u = 1 - t;
+      const x = u*u*u*WEDGE_P0[0] + 3*u*u*t*WEDGE_P1[0] + 3*u*t*t*WEDGE_P2[0] + t*t*t*WEDGE_P3[0];
+      const y = u*u*u*WEDGE_P0[1] + 3*u*u*t*WEDGE_P1[1] + 3*u*t*t*WEDGE_P2[1] + t*t*t*WEDGE_P3[1];
+      return [x, y];
+    }
+
+    function bezierTan(t) {
+      const u = 1 - t;
+      const dx = 3*u*u*(WEDGE_P1[0]-WEDGE_P0[0]) + 6*u*t*(WEDGE_P2[0]-WEDGE_P1[0]) + 3*t*t*(WEDGE_P3[0]-WEDGE_P2[0]);
+      const dy = 3*u*u*(WEDGE_P1[1]-WEDGE_P0[1]) + 6*u*t*(WEDGE_P2[1]-WEDGE_P1[1]) + 3*t*t*(WEDGE_P3[1]-WEDGE_P2[1]);
+      const m = Math.hypot(dx, dy) || 1;
+      return [dx / m, dy / m];
+    }
+
+    function buildAllPatterns() {
+      const pat = $('patternColor').value;
+      const base = $('baseColor').value;
+
+      // Update base panel colors
+      document.querySelectorAll('.fill-base').forEach(p => p.setAttribute('fill', base));
+      $('athenaStroke').setAttribute('stroke', base);
+
+      const leftG = $('centerPatternLeft');
+      const rightG = $('centerPatternRight');
+      const seamG = $('centerSeamMotifs');
+      const wLeftG = $('wedgePatternLeft');
+      const wRightG = $('wedgePatternRight');
+
+      [leftG, rightG, seamG, wLeftG, wRightG].forEach(g => { g.innerHTML = ''; });
+
+      const addLine = (parent, x1, y1, x2, y2, sw = 2.6, op = 0.85) => {
+        parent.appendChild(el('line', {
+          x1: fmt(x1), y1: fmt(y1), x2: fmt(x2), y2: fmt(y2),
+          stroke: pat, 'stroke-width': sw, 'stroke-opacity': op
+        }));
+      };
+
+      const addPoly = (parent, pts, sw = 2.6, op = 0.82) => {
+        parent.appendChild(el('polyline', {
+          points: pts.map(p => `${fmt(p[0])},${fmt(p[1])}`).join(' '),
+          fill: 'none', stroke: pat, 'stroke-width': sw, 'stroke-opacity': op,
+          'stroke-linejoin': 'miter'
+        }));
+      };
+
+      // --- 1. UPPER CHEVRON PATTERN (Left Half, mirrored to Right) ---
+      [300, 317, 334, 351].forEach((cy, idx) => {
+        addLine(leftG, 900, cy, 240, cy - 660 * SLOPE, idx === 0 ? 2.8 : 2.1, idx === 0 ? 0.9 : 0.72);
+      });
+      // Outer top rail for upper Greek key band
+      addLine(leftG, 900, 376, 220, 376 - 680 * SLOPE, 3.0, 0.9);
+      // Upper Greek key meander band (starts slightly left of diamond pocket)
+      const upKeyD = buildGreekKeyPath(862, 392, 230, 392 - 632 * SLOPE, 52, 64, true);
+      leftG.appendChild(el('path', {
+        d: upKeyD, fill: 'none', stroke: pat, 'stroke-width': 8.2,
+        'stroke-opacity': 0.72, 'stroke-linejoin': 'miter', 'stroke-linecap': 'square'
+      }));
+      // Lower framing rails around upper chevron tip
+      addLine(leftG, 900, 496, 200, 496 - 700 * SLOPE, 2.8, 0.85);
+      addLine(leftG, 900, 514, 190, 514 - 710 * SLOPE, 2.0, 0.65);
+      addLine(leftG, 900, 616, 170, 616 - 730 * SLOPE, 2.6, 0.8);
+      // Upper center triple nested diamond
+      drawDiamondStack(seamG, 900, 540, [36, 23, 11], pat, 2.6);
+
+      // --- 2. LOWER TORSO PATTERN (Left Half, mirrored to Right) ---
+      // Tiny nested V arrows just above main lower apex
+      addLine(leftG, 900, 1744, 850, 1744 - 50 * SLOPE, 2.0, 0.65);
+      addLine(leftG, 900, 1720, 868, 1720 - 32 * SLOPE, 1.8, 0.55);
+
+      // Top 3 crisp V-chevron lines (comfortably clear below 2-digit number)
+      addLine(leftG, 900, 1785, 160, 1785 - 740 * SLOPE, 2.8, 0.88);
+      addLine(leftG, 900, 1802, 160, 1802 - 740 * SLOPE, 2.1, 0.72);
+      addLine(leftG, 900, 1819, 160, 1819 - 740 * SLOPE, 2.0, 0.66);
+
+      // Inner center spine parallel lines bending up-left along chevron
+      addLine(seamG, 900, 2385, 900, 1785, 2.6, 0.82);
+      addPoly(leftG, [[874, 2385], [874, 1838], [155, 1838 - (874 - 155) * SLOPE]], 2.2, 0.72);
+      addPoly(leftG, [[848, 2385], [848, 1858], [150, 1858 - (848 - 150) * SLOPE]], 2.4, 0.78);
+
+      // Inner border rail hugging the main Greek key band
+      addPoly(leftG, [[824, 2385], [824, 1876], [140, 1876 - (824 - 140) * SLOPE]], 3.0, 0.90);
+
+      // Main vertical Greek key column (x = 750 .. 806)
+      const lowVertKey = buildGreekKeyPath(806, 2376, 806, 1916, 56, 66, true);
+      leftG.appendChild(el('path', {
+        d: lowVertKey, fill: 'none', stroke: pat, 'stroke-width': 8.8,
+        'stroke-opacity': 0.80, 'stroke-linejoin': 'miter', 'stroke-linecap': 'square'
+      }));
+
+      // Main sloped Greek key band connecting cleanly at the elbow
+      const lowSlopeKey = buildGreekKeyPath(788, 1898, 120, 1898 - (788 - 120) * SLOPE, 56, 66, true);
+      leftG.appendChild(el('path', {
+        d: lowSlopeKey, fill: 'none', stroke: pat, 'stroke-width': 8.8,
+        'stroke-opacity': 0.80, 'stroke-linejoin': 'miter', 'stroke-linecap': 'square'
+      }));
+
+      // Outer border rail hugging outside of main Greek key band
+      addPoly(leftG, [[732, 2385], [732, 1938], [120, 1938 - (732 - 120) * SLOPE]], 3.0, 0.88);
+
+      // Stacked concentric diamond column (vertical lower zone)
+      [2050, 2172, 2294].forEach(dy => {
+        drawDiamondStack(leftG, 684, dy, [30, 19, 9], pat, 2.2);
+      });
+
+      // Outer flanking triple vertical lines bending diagonally outward
+      [636, 618, 600].forEach((vx, idx) => {
+        const bendY = 1978 + idx * 14;
+        addPoly(leftG, [[vx, 2385], [vx, bendY], [110, bendY - (vx - 110) * SLOPE]], idx === 0 ? 2.6 : 1.9, idx === 0 ? 0.80 : 0.62);
+      });
+
+      // Sloped diamond accents flanking lower torso
+      drawDiamondStack(leftG, 540, 1862, [28, 17, 8], pat, 2.0, -40);
+      drawDiamondStack(leftG, 415, 1756, [28, 17, 8], pat, 2.0, -40);
+
+      // Outer crisp parallel frame line near bottom hip
+      addPoly(leftG, [[562, 2385], [562, 2060], [160, 2060 - (562 - 160) * SLOPE]], 1.8, 0.50);
+
+      // Mirror entire center left half to exact right half (no <use> compatibility issues)
+      rightG.appendChild(leftG.cloneNode(true));
+      rightG.firstChild.removeAttribute('id');
+
+      // --- 3. SIDE WEDGE CURVED GREEK KEY PATTERN (Left + mirrored Right) ---
+      const innerOffset = 14, bandH = 38;
+      let railInner = '', railOuter = '';
+      const sampleN = 40;
+      for (let i = 0; i <= sampleN; i++) {
+        const t = (i / sampleN) * 0.72;
+        const [x, y] = bezierPt(t);
+        const [tx, ty] = bezierTan(t);
+        // Normal pointing LEFT (into purple left wedge)
+        const nx = -ty, ny = tx;
+        const r1x = x + nx * innerOffset, r1y = y + ny * innerOffset;
+        const r2x = x + nx * (innerOffset + bandH + 14), r2y = y + ny * (innerOffset + bandH + 14);
+        railInner += (i === 0 ? 'M ' : ' L ') + fmt(r1x) + ',' + fmt(r1y);
+        railOuter += (i === 0 ? 'M ' : ' L ') + fmt(r2x) + ',' + fmt(r2y);
+      }
+      wLeftG.appendChild(el('path', { d: railInner, fill: 'none', stroke: pat, 'stroke-width': 2.4 }));
+      wLeftG.appendChild(el('path', { d: railOuter, fill: 'none', stroke: pat, 'stroke-width': 2.2 }));
+
+      // Build continuous curved Greek key along Bezier using arc-parameterized step
+      let keyD = '';
+      const numTiles = 13;
+      for (let i = 0; i < numTiles; i++) {
+        const tStart = (i / numTiles) * 0.68;
+        const tEnd = ((i + 1) / numTiles) * 0.68;
+        for (let j = 0; j < GREEK_TILE.length; j++) {
+          if (i > 0 && j === 0) continue;
+          const [u, v] = GREEK_TILE[j];
+          const t = tStart + (u / 6) * (tEnd - tStart);
+          const [x, y] = bezierPt(t);
+          const [tx, ty] = bezierTan(t);
+          const nx = -ty, ny = tx;
+          const dist = innerOffset + 7 + (v / 4) * bandH;
+          keyD += (keyD === '' ? 'M ' : ' L ') + fmt(x + nx * dist) + ',' + fmt(y + ny * dist);
+        }
+      }
+      wLeftG.appendChild(el('path', {
+        d: keyD, fill: 'none', stroke: pat, 'stroke-width': 6.0,
+        'stroke-linejoin': 'miter', 'stroke-linecap': 'square'
+      }));
+
+      // Exact mirror onto right side wedge (including mask!)
+      const wRightInner = wLeftG.cloneNode(true);
+      wRightInner.removeAttribute('id');
+      wRightG.appendChild(wRightInner);
+    }
+
+    function formatTwoDigit(str) {
+      const clean = String(str || '').replace(/\D/g, '').slice(0, 2);
+      if (!clean) return '00';
+      return clean.length === 1 ? '0' + clean : clean;
+    }
+
+    // Measure text width using an offscreen Canvas context for exact auto-fit
+    const measCanvas = document.createElement('canvas');
+    const measCtx = measCanvas.getContext('2d');
+
+    function computeNameMetrics(nameStr) {
+      const clean = (nameStr || '').trim().toUpperCase();
+      const nameScale = Number($('nameSize').value) / 100;
+      const letterGap = Number($('nameGap').value) * 1.5;
+      const maxAllowedW = 1020; // safe margin inside curved purple panel
+      let fontPx = 158 * nameScale;
+
+      if (clean.length > 0 && $('autoFit').checked) {
+        measCtx.font = `700 ${fontPx}px 'Oswald', 'Arial Narrow', 'Impact', sans-serif`;
+        const w = measCtx.measureText(clean).width + letterGap * Math.max(0, clean.length - 1);
+        if (w > maxAllowedW) {
+          fontPx = fontPx * (maxAllowedW / w);
+        }
+      }
+      return { clean, fontPx, letterGap, y: Number($('nameY').value) };
+    }
+
+    function buildNumberPathD(numStr, cx, cy, targetHeight, digitGap) {
+      const scale = targetHeight / 160;
+      const digitW = 100;
+      const totalGridW = numStr.length * digitW + (numStr.length - 1) * digitGap;
+      let startX = -totalGridW / 2;
+      let d = '';
+      for (const ch of numStr) {
+        const polys = DIGITS[ch] || DIGITS['0'];
+        for (const poly of polys) {
+          d += `M ${fmt(cx + (poly[0][0] + startX) * scale)},${fmt(cy + (poly[0][1] - 80) * scale)} `;
+          for (let i = 1; i < poly.length; i++) {
+            d += `L ${fmt(cx + (poly[i][0] + startX) * scale)},${fmt(cy + (poly[i][1] - 80) * scale)} `;
+          }
+          d += 'Z ';
+        }
+        startX += digitW + digitGap;
+      }
+      return { d, scale };
+    }
+
+    function updateOverlay(options = {}) {
+      const rawName = options.name !== undefined ? options.name : $('playerName').value;
+      const rawNum = options.num !== undefined ? options.num : $('playerNum').value;
+      const base = $('baseColor').value;
+
+      const nameLayer = $('nameLayer');
+      const numLayer = $('numberLayer');
+      nameLayer.innerHTML = '';
+      numLayer.innerHTML = '';
+
+      // Player Name
+      const m = computeNameMetrics(rawName);
+      if (m.clean) {
+        const useDouble = $('nameDoubleLine').checked;
+        if (useDouble) {
+          nameLayer.appendChild(el('text', {
+            x: 900, y: m.y, 'text-anchor': 'middle', 'dominant-baseline': 'middle',
+            fill: 'none', stroke: '#FFFFFF', 'stroke-width': 22, 'stroke-linejoin': 'miter', 'stroke-miterlimit': 3,
+            'font-family': "'Oswald', 'Arial Narrow', 'Impact', sans-serif",
+            'font-weight': 700, 'font-size': fmt(m.fontPx), 'letter-spacing': fmt(m.letterGap)
+          })).textContent = m.clean;
+          nameLayer.appendChild(el('text', {
+            x: 900, y: m.y, 'text-anchor': 'middle', 'dominant-baseline': 'middle',
+            fill: 'none', stroke: base, 'stroke-width': 11, 'stroke-linejoin': 'miter', 'stroke-miterlimit': 3,
+            'font-family': "'Oswald', 'Arial Narrow', 'Impact', sans-serif",
+            'font-weight': 700, 'font-size': fmt(m.fontPx), 'letter-spacing': fmt(m.letterGap)
+          })).textContent = m.clean;
+        }
+        nameLayer.appendChild(el('text', {
+          x: 900, y: m.y, 'text-anchor': 'middle', 'dominant-baseline': 'middle',
+          fill: '#FFFFFF',
+          'font-family': "'Oswald', 'Arial Narrow', 'Impact', sans-serif",
+          'font-weight': 700, 'font-size': fmt(m.fontPx), 'letter-spacing': fmt(m.letterGap)
+        })).textContent = m.clean;
+      }
+
+      // 2-Digit Double-Line Varsity Number (3 explicit layered vector paths for universal print compatibility)
+      const numStr = formatTwoDigit(rawNum);
+      const numH = 448 * (Number($('numSize').value) / 100);
+      const numY = Number($('numY').value);
+      const digitGap = Number($('digitGap').value);
+      const gapW = Number($('gapW').value);
+      const outerW = Number($('outerW').value);
+
+      const { d, scale } = buildNumberPathD(numStr, 900, numY, numH, digitGap);
+
+      if (outerW > 0) {
+        numLayer.appendChild(el('path', {
+          d, fill: 'none', stroke: '#FFFFFF',
+          'stroke-width': fmt((gapW + outerW) * 2 * scale),
+          'stroke-linejoin': 'miter', 'stroke-miterlimit': 2.5
+        }));
+      }
+      if (gapW > 0) {
+        numLayer.appendChild(el('path', {
+          d, fill: 'none', stroke: base,
+          'stroke-width': fmt(gapW * 2 * scale),
+          'stroke-linejoin': 'miter', 'stroke-miterlimit': 2.5
+        }));
+      }
+      numLayer.appendChild(el('path', { d, fill: '#FFFFFF', 'fill-rule': 'evenodd' }));
+
+      // Update slider readouts
+      $('vNameSize').textContent = $('nameSize').value + '%';
+      $('vNameY').textContent = $('nameY').value;
+      $('vNameGap').textContent = $('nameGap').value;
+      $('vNumSize').textContent = $('numSize').value + '%';
+      $('vNumY').textContent = $('numY').value;
+      $('vDigitGap').textContent = $('digitGap').value;
+      $('vGapW').textContent = $('gapW').value;
+      $('vOuterW').textContent = $('outerW').value;
+    }
+
+    function drawSpacedCenteredText(c, text, cx, cy, spacing) {
+      const chars = Array.from(text);
+      const widths = chars.map(ch => c.measureText(ch).width);
+      const totalW = widths.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1);
+      let x = cx - totalW / 2;
+      c.textAlign = 'left';
+      c.textBaseline = 'middle';
+      for (let i = 0; i < chars.length; i++) {
+        c.fillText(chars[i], x, cy);
+        x += widths[i] + spacing;
+      }
+    }
+
+    function strokeSpacedCenteredText(c, text, cx, cy, spacing) {
+      const chars = Array.from(text);
+      const widths = chars.map(ch => c.measureText(ch).width);
+      const totalW = widths.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1);
+      let x = cx - totalW / 2;
+      c.textAlign = 'left';
+      c.textBaseline = 'middle';
+      for (let i = 0; i < chars.length; i++) {
+        c.strokeText(chars[i], x, cy);
+        x += widths[i] + spacing;
+      }
+    }
+
+    function triggerDownload(url, filename) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function safeFilePart(name) {
+      return (name || 'PLAYER').trim().toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '') || 'PLAYER';
+    }
+
+    // Export ultra-sharp 3000 x 4000 PNG with guaranteed loaded Google Fonts
+    async function exportPNG(opts = {}) {
+      await document.fonts.ready;
+      const textOnly = !!opts.textOnly;
+      const rawName = opts.name !== undefined ? opts.name : $('playerName').value;
+      const rawNum = opts.num !== undefined ? opts.num : $('playerNum').value;
+      const numStr = formatTwoDigit(rawNum);
+      const base = $('baseColor').value;
+
+      const OUT_W = 3000, OUT_H = 4000;
+      const S = OUT_W / W;
+      const canvas = document.createElement('canvas');
+      canvas.width = OUT_W;
+      canvas.height = OUT_H;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, OUT_W, OUT_H);
+
+      if (!textOnly) {
+        // Clone SVG WITHOUT text nodes so external fonts are never sandboxed out
+        const clone = $('jerseySvg').cloneNode(true);
+        clone.setAttribute('xmlns', SVG_NS);
+        clone.setAttribute('width', OUT_W);
+        clone.setAttribute('height', OUT_H);
+        const cloneAthena = clone.querySelector('#athenaLayer');
+        const cloneName = clone.querySelector('#nameLayer');
+        const cloneNum = clone.querySelector('#numberLayer');
+        if (cloneAthena) cloneAthena.remove();
+        if (cloneName) cloneName.remove();
+        if (cloneNum) cloneNum.remove();
+
+        const xml = new XMLSerializer().serializeToString(clone);
+        const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, 0, 0, OUT_W, OUT_H);
+            URL.revokeObjectURL(url);
+            resolve();
+          };
+          img.onerror = e => { URL.revokeObjectURL(url); reject(e); };
+          img.src = url;
+        });
+
+        // Paint crisp ATHENA header
+        ctx.save();
+        ctx.font = `900 ${108 * S}px 'Montserrat', 'Arial Black', 'Segoe UI', sans-serif`;
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 22 * S;
+        ctx.strokeStyle = base;
+        strokeSpacedCenteredText(ctx, 'ATHENA', 900 * S, 432 * S, 4 * S);
+        ctx.fillStyle = '#FFFFFF';
+        drawSpacedCenteredText(ctx, 'ATHENA', 900 * S, 432 * S, 4 * S);
+        ctx.restore();
+      }
+
+      // Paint crisp Player Name
+      const m = computeNameMetrics(rawName);
+      if (m.clean) {
+        ctx.save();
+        ctx.font = `700 ${m.fontPx * S}px 'Oswald', 'Arial Narrow', 'Impact', sans-serif`;
+        if ($('nameDoubleLine').checked) {
+          ctx.lineJoin = 'miter';
+          ctx.miterLimit = 3;
+          ctx.lineWidth = 22 * S;
+          ctx.strokeStyle = '#FFFFFF';
+          strokeSpacedCenteredText(ctx, m.clean, 900 * S, m.y * S, m.letterGap * S);
+          ctx.lineWidth = 11 * S;
+          ctx.strokeStyle = base;
+          strokeSpacedCenteredText(ctx, m.clean, 900 * S, m.y * S, m.letterGap * S);
+        }
+        ctx.fillStyle = '#FFFFFF';
+        drawSpacedCenteredText(ctx, m.clean, 900 * S, m.y * S, m.letterGap * S);
+        ctx.restore();
+      }
+
+      // Paint crisp 2-Digit Double-Line Varsity Number directly via Path2D
+      const numH = 448 * (Number($('numSize').value) / 100);
+      const numY = Number($('numY').value);
+      const digitGap = Number($('digitGap').value);
+      const gapW = Number($('gapW').value);
+      const outerW = Number($('outerW').value);
+      const { d, scale } = buildNumberPathD(numStr, 900 * S, numY * S, numH * S, digitGap);
+      const path2d = new Path2D(d);
+      ctx.save();
+      ctx.lineJoin = 'miter';
+      ctx.miterLimit = 2.5;
+      if (outerW > 0) {
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = (gapW + outerW) * 2 * scale;
+        ctx.stroke(path2d);
+      }
+      if (gapW > 0) {
+        ctx.strokeStyle = base;
+        ctx.lineWidth = gapW * 2 * scale;
+        ctx.stroke(path2d);
+      }
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill(path2d, 'evenodd');
+      ctx.restore();
+
+      const prefix = textOnly ? 'PHANTOMS_TEXT_ONLY' : 'PHANTOMS_BACK';
+      const fileName = `${prefix}_${safeFilePart(rawName)}_${numStr}.png`;
+      return new Promise(resolve => {
+        canvas.toBlob(blob => {
+          const url = URL.createObjectURL(blob);
+          triggerDownload(url, fileName);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          resolve(fileName);
+        }, 'image/png');
+      });
+    }
+
+    // Export pure infinite-resolution SVG vector file
+    function exportSVG(opts = {}) {
+      const rawName = opts.name !== undefined ? opts.name : $('playerName').value;
+      const rawNum = opts.num !== undefined ? opts.num : $('playerNum').value;
+      const numStr = formatTwoDigit(rawNum);
+      updateOverlay({ name: rawName, num: numStr });
+
+      const clone = $('jerseySvg').cloneNode(true);
+      clone.setAttribute('xmlns', SVG_NS);
+      clone.setAttribute('width', '1800');
+      clone.setAttribute('height', '2400');
+
+      const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+      const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const fileName = `PHANTOMS_BACK_${safeFilePart(rawName)}_${numStr}.svg`;
+      triggerDownload(url, fileName);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      updateOverlay();
+      return fileName;
+    }
+
+    // Event bindings
+    $('playerNum').addEventListener('input', e => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 2);
+      updateOverlay();
+    });
+    $('playerNum').addEventListener('blur', e => {
+      e.target.value = formatTwoDigit(e.target.value);
+      updateOverlay();
+    });
+
+    ['playerName','autoFit','nameDoubleLine','nameSize','nameY','nameGap','numSize','numY','digitGap','gapW','outerW']
+      .forEach(id => $(id).addEventListener('input', () => updateOverlay()));
+
+    ['baseColor','patternColor'].forEach(id => {
+      $(id).addEventListener('input', () => {
+        buildAllPatterns();
+        updateOverlay();
+      });
+    });
+
+    $('resetColors').addEventListener('click', () => {
+      $('baseColor').value = '#4D1966';
+      $('patternColor').value = '#84499F';
+      buildAllPatterns();
+      updateOverlay();
+    });
+
+    $('dlPng').addEventListener('click', async () => {
+      $('status').textContent = '3000×4000 px PNG render ho raha hai...';
+      const fn = await exportPNG({ textOnly: false });
+      $('status').textContent = `Downloaded: ${fn}`;
+    });
+
+    $('dlTextOnly').addEventListener('click', async () => {
+      $('status').textContent = 'Transparent PNG render ho raha hai...';
+      const fn = await exportPNG({ textOnly: true });
+      $('status').textContent = `Downloaded: ${fn}`;
+    });
+
+    $('dlSvg').addEventListener('click', () => {
+      const fn = exportSVG();
+      $('status').textContent = `Downloaded: ${fn} (Vector SVG)`;
+    });
+
+    function parseBatch() {
+      return $('batchInput').value
+        .split('\n')
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const [name, num] = line.split(',');
+          return { name: (name || '').trim().toUpperCase(), num: formatTwoDigit(num || '00') };
+        });
+    }
+
+    $('dlBatchPng').addEventListener('click', async () => {
+      const list = parseBatch();
+      if (!list.length) {
+        $('status').textContent = 'Pehle batch box mein har line par NAME, NUMBER likhein.';
+        return;
+      }
+      for (let i = 0; i < list.length; i++) {
+        $('status').textContent = `PNG ${i + 1}/${list.length}: ${list[i].name} ${list[i].num}...`;
+        await exportPNG({ name: list[i].name, num: list[i].num, textOnly: false });
+        await new Promise(r => setTimeout(r, 450));
+      }
+      $('status').textContent = `Saare ${list.length} back PNGs download ho gaye!`;
+    });
+
+    $('dlBatchSvg').addEventListener('click', async () => {
+      const list = parseBatch();
+      if (!list.length) {
+        $('status').textContent = 'Pehle batch box mein har line par NAME, NUMBER likhein.';
+        return;
+      }
+      for (let i = 0; i < list.length; i++) {
+        $('status').textContent = `SVG ${i + 1}/${list.length}: ${list[i].name} ${list[i].num}...`;
+        exportSVG({ name: list[i].name, num: list[i].num });
+        await new Promise(r => setTimeout(r, 350));
+      }
+      $('status').textContent = `Saare ${list.length} back SVGs download ho gaye!`;
+    });
+
+    buildAllPatterns();
+    updateOverlay();
+    document.fonts.ready.then(() => updateOverlay());
+  </script>
+</body>
+</html>
